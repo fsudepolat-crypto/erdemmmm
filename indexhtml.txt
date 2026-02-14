@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sude ❤️ Erdem</title>
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(180deg,#ff8fab,#ff4d6d);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+.page{
+display:none;
+padding:30px;
+animation:fade 1s;
+min-height:100vh;
+}
+.active{
+display:block;
+}
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+button{
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff4d6d;
+margin:10px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{
+transform:scale(1.05);
+}
+img{
+width:90%;
+max-width:320px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+.fall{
+position:fixed;
+font-size:25px;
+animation:fall linear forwards;
+}
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+<body>
+
+<!-- SAYFA 1 -->
+<div class="page active" id="p1">
+<h2>Erdemim...</h2>
+<img src="https://i.imgur.com/qoBG729.jpeg">
+<p>Benimle bir ömür sevgili olmaya hazır mısın? (hatta karın 😘)</p>
+<button onclick="next(2)">Evet ❤️</button>
+</div>
+
+<!-- SAYFA 2 -->
+<div class="page" id="p2">
+<p>
+Bebeğim...<br><br>
+Seninle geçen<br>
+2 yıl 3 ay 15 gün...<br><br>
+Hayatımın en güzel günleri.<br><br>
+Seninle güldüm...<br>
+Seninle sarıldım...<br>
+Seninle ben oldum...<br><br>
+En çok da gözlerine bakmayı sevdim.<br><br>
+Kavuşacağımız günü, gözlerine yeniden bakıp yeniden aşık olacağım günü bekliyorum...<br><br>
+Şimdi gözlerini kapat...<br>
+ve sana sarıldığımı hayal et... ❤️
+</p>
+<button onclick="next(3)">Şimdi sana birkaç sorum var 💌</button>
+</div>
+
+<!-- SORULAR -->
+<div class="page" id="p3">
+<h3>İlk tanıştığımız yer?</h3>
+<button onclick="correct(4,'Aaa! Tabi ki kütüphane, ben orada seni gördüğüm an kalbim hopladı 🥰')">Kütüphane ❤️</button>
+<button onclick="wrong()">Koridor</button>
+</div>
+
+<div class="page" id="p4">
+<h3>Sude en çok nerede huzurlu?</h3>
+<button onclick="correct(5,'Doğruuu! Çünkü kollarımda hep güvende hissediyorsun ❤️')">Kollarında ❤️</button>
+<button onclick="wrong()">Evde</button>
+</div>
+
+<div class="page" id="p5">
+<h3>Seninle en çok ne yapmayı seviyorum?</h3>
+<button onclick="correct(6,'Süper! Sana sarılmak her zaman en güzel an ❤️')">Sana sarılmak ❤️</button>
+<button onclick="wrong()">Yemek yemek</button>
+</div>
+
+<div class="page" id="p6">
+<h3>Benim için en değerli anımız hangisi?</h3>
+<button onclick="correct(7,'Evet! Birlikte deliler gibi eğlendiğimiz günler unutulmaz 😘')">Birlikte deliler gibi eğlendiğimiz günler ❤️</button>
+<button onclick="wrong()">Sadece doğum günü</button>
+</div>
+
+<div class="page" id="p7">
+<h3>Kalbim şu an nerede?</h3>
+<button onclick="correct(8,'Tabii ki sende ❤️ Kalbim hep seninle')">Sende ❤️</button>
+<button onclick="wrong()">Bilmiyorum</button>
+</div>
+
+<div class="page" id="p8">
+<h3>Senin en çok neyini seviyorum?</h3>
+<button onclick="correct(9,'Heleee! Her şeyini seviyorum 😍')">Her şeyini ❤️</button>
+<button onclick="wrong()">Gözlerini</button>
+</div>
+
+<!-- HEDİYE -->
+<div class="page" id="p9">
+<h2>Hepsini bildin...</h2>
+<p>Sana bir hediyem var...</p>
+<button onclick="gift()">Aç bakalım kocammmm 🎁</button>
+</div>
+
+<!-- SON -->
+<div class="page" id="p10">
+<h1>SENİ ÇOK SEVİYORUM ERDEM ❤️</h1>
+<p>
+İyi ki benimsin...<br>
+İyi ki varsın...<br>
+Ben hep seninim...
+</p>
+<img src="https://tenor.com/YttS.gif" style="width:300px;">
+<br>
+<button onclick="goMusic()">Bu şarkı son zamanlarda seni düşünerek dinlediğim şarkı, tıklaaa 🎵</button>
+</div>
+
+<script>
+function next(x){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+x).classList.add("active");
+hearts();
+}
+
+function correct(nextPage,message){
+alert(message);
+kiss();
+next(nextPage);
+}
+
+function wrong(){
+alert("Yanlış... ama seni yine seviyorum 😌");
+}
+
+function gift(){
+next(10);
+hearts();
+}
+
+// Kalp yağmuru
+function hearts(){
+for(let i=0;i<15;i++){
+let h=document.createElement("div");
+h.innerHTML="🌹";
+h.className="fall";
+h.style.left=Math.random()*100+"%";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+}
+}
+
+// Öpücük patlaması 
+function kiss(){
+for(let i=0;i<8;i++){
+let k=document.createElement("div");
+k.innerHTML="💋";
+k.style.fontSize=Math.random()*30+20+"px";
+k.style.position="fixed";
+k.style.top=Math.random()*50+"%";
+k.style.left=Math.random()*90+"%";
+document.body.appendChild(k);
+setTimeout(()=>k.remove(),800);
+}
+}
+
+// YouTube Music linkine yönlendirme
+function goMusic(){
+window.open("https://music.youtube.com/watch?v=NSec3LfUWxE&si=CLL_IYGMxAcqv6z-&t=60","_blank");
+}
+</script>
+
+</body>
+</html>
